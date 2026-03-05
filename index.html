@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matías Ozores - Informática</title>
+    <link rel="icon" type="images/" href="images/logo.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .tech-badge {
+            transition: all 0.3s ease;
+        }
+        .tech-badge:hover {
+            transform: scale(1.05);
+            background-color: #4f46e5;
+            color: white;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        .delay-1000 {
+            animation-delay: 1s;
+        }
+        .delay-2000 {
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-indigo-900/20"></div>
+            <canvas id="matrix-canvas" class="absolute inset-0"></canvas>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-xl animate-pulse"></div>
+            <div class="absolute top-40 right-20 w-48 h-48 bg-blue-500/10 rounded-full blur-xl animate-pulse delay-1000"></div>
+            <div class="absolute bottom-20 left-1/4 w-40 h-40 bg-indigo-500/10 rounded-full blur-xl animate-pulse delay-2000"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 container mx-auto px-6 text-center py-8">
+            <!-- Terminal Effect -->
+            <div class="mb-8 inline-block">
+                <div class="bg-gray-900/80 backdrop-blur-sm rounded-lg p-6 border border-green-500/30 shadow-2xl">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="ml-4 text-green-400 text-sm font-mono">terminal@backend:~$</span>
+                    </div>
+                    <div class="text-left font-mono text-sm">
+                        <p class="text-green-400 mb-2">$ whoami</p>
+                        <p class="text-white mb-2">Matías Ozores</p>
+                        <p class="text-green-400 mb-2">$ cat skills.txt</p>
+                        <p class="text-white mb-2">Backend Developer | API Architect</p>
+                        <p class="text-green-400 mb-2">$ ls projects/</p>
+                        <p class="text-white mb-2">microservices/ apis/ databases/ cloud/</p>
+                        <span class="text-green-400 animate-pulse">$ █</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Title -->
+            <div class="mb-8">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-4">
+                    <span class="bg-gradient-to-r from-purple-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent animate-gradient">
+                        MATÍAS
+                    </span>
+                    <br>
+                    <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-blue-400 bg-clip-text text-transparent animate-gradient delay-1000">
+                        OZORES
+                    </span>
+                </h1>
+            </div>
+
+            <!-- Dynamic Role Display -->
+            <div class="mb-7 h-20">
+                <div class="text-2xl md:text-3xl lg:text-4xl font-light">
+                    <span class="text-gray-400">&lt;</span>
+                    <span id="dynamic-role" class="text-white font-mono"></span>
+                    <span class="text-gray-400">/&gt;</span>
+                </div>
+            </div>
+
+            <!-- Code Particles -->
+            <div class="mb-8 relative h-32">
+                <div id="code-particles" class="absolute inset-0 flex items-center justify-center">
+                    <!-- Particles will be added dynamically -->
+                </div>
+            </div>
+
+            <!-- Interactive Buttons -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-8">
+                <button id="explore-btn" class="group relative px-8 py-4 border-2 border-purple-600 rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25" onclick="window.open('https://github.com/MatiasOzores', '_blank')">
+                    <span class="relative z-10 text-purple-400 font-semibold text-lg group-hover:text-white">Explorar Código</span>
+                </button>
+                
+                <button id="connect-btn" class="group relative px-8 py-4 border-2 border-blue-600 rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25" onclick="window.open('https://www.linkedin.com/in/matiasozores/', '_blank')">
+                    <span class="relative z-10 text-blue-400 font-semibold text-lg group-hover:text-white">Contactarme</span>
+                </button>
+            </div>
+        </div>
+
+      
+        
+        <!-- Gradient Transition -->
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="relative bg-black">
+        <!-- Unified Background matching hero section -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-900/20 via-black/30 to-emerald-900/20"></div>
+            <canvas id="matrix-canvas-main" class="absolute inset-0"></canvas>
+            
+            <!-- Matrix-style Floating Orbs -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-20 left-10 w-32 h-32 bg-green-500/10 rounded-full blur-xl animate-pulse"></div>
+                <div class="absolute top-40 right-20 w-48 h-48 bg-emerald-500/10 rounded-full blur-xl animate-pulse delay-1000"></div>
+                <div class="absolute bottom-20 left-1/4 w-40 h-40 bg-lime-500/10 rounded-full blur-xl animate-pulse delay-2000"></div>
+                <div class="absolute top-60 right-1/3 w-36 h-36 bg-green-400/10 rounded-full blur-xl animate-pulse delay-1500"></div>
+                <div class="absolute bottom-40 left-1/2 w-44 h-44 bg-emerald-400/10 rounded-full blur-xl animate-pulse delay-2500"></div>
+            </div>
+            
+            <!-- Green Matrix Elements -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-10 left-10 text-green-400/20 font-mono text-xs animate-pulse">01110100</div>
+                <div class="absolute top-30 right-20 text-green-500/20 font-mono text-xs animate-pulse delay-1000">11010010</div>
+                <div class="absolute bottom-20 left-1/3 text-emerald-400/20 font-mono text-xs animate-pulse delay-2000">00110101</div>
+                <div class="absolute bottom-40 right-1/4 text-lime-400/20 font-mono text-xs animate-pulse delay-1500">10101110</div>
+                <div class="absolute top-1/2 left-1/2 text-green-300/20 font-mono text-xs animate-pulse delay-2500">01010011</div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 text-white relative overflow-hidden px-6">
+        
+        <div class="relative z-10 container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-purple-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">Presentación</span>
+            </h2>
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="relative overflow-hidden">
+                            <img src="images/matiasverde.png" alt="Matías trabajando" class="w-full h-auto object-contain" style="mask-image: linear-gradient(to bottom, black 70%, transparent 100%), linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%), linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%); mask-composite: intersect; -webkit-mask-composite: source-in;">
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 lg:pl-8">
+                    <div class="mb-6">
+                        <h3 class="text-3xl font-bold mb-4 text-white">Backend Developer</h3>
+                        <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"></div>
+                    </div>
+                    
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        Soy <span class="text-purple-400 font-semibold">Matías Alejandro Ozores</span>, desarrollador backend especializado en Java y Spring Boot.
+                    </p>
+                    
+                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">
+                       Desarrollo APIs y sistemas backend con enfoque en arquitectura de software, diseño de bases de datos y programación de sistemas.
+
+Experiencia en programación de redes, comunicación mediante UDP, sincronización de estado y manejo de eventos en sistemas distribuidos en tiempo real.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700 hover:border-purple-500/50 transition-all duration-300">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-terminal text-green-400 mr-3 text-xl"></i>
+                                <span class="text-white font-semibold">Clean Code</span>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Principios SOLID y código mantenible</p>
+                        </div>
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700 hover:border-blue-500/50 transition-all duration-300">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-network-wired text-blue-400 mr-3 text-xl"></i>
+                                <span class="text-white font-semibold">Scalable Systems</span>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Diseño de sistemas escalables</p>
+                        </div>
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700 hover:border-indigo-500/50 transition-all duration-300">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-database text-indigo-400 mr-3 text-xl"></i>
+                                <span class="text-white font-semibold">Database Design</span>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Modelado de datos y optimización</p>
+                        </div>
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700 hover:border-red-500/50 transition-all duration-300">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-shield-alt text-red-400 mr-3 text-xl"></i>
+                                <span class="text-white font-semibold">Security</span>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed">Autenticación y autorización JWT</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button class="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105" onclick="window.open('archivos/CV_2026.pdf', '_blank')">
+                            <i class="fas fa-download mr-2"></i>Descargar CV
+                        </button>
+                        <a href="https://github.com/MatiasOzores" target="_blank" class="px-8 py-4 border border-gray-600 rounded-lg font-semibold text-gray-300 hover:border-purple-500 hover:text-purple-400 transition-all duration-300">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technical-skills" class="py-20 text-white relative overflow-hidden">
+        <div class="relative z-10 container mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">Stack Backend</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Tecnologías que uso para construir APIs y sistemas backend eficientes
+                </p>
+            </div>
+
+            <!-- Tech Stack Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Java -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                    <div class="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fab fa-java text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Java</h3>
+                                <p class="text-orange-400 text-sm">Core Language</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Base sólida en programación orientada a objetos, manejo de excepciones y estructuras de datos para aplicaciones backend robustas.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-lg text-xs font-medium">OOP</span>
+                            <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded-lg text-xs font-medium">Exception Handling</span>
+                            <span class="px-3 py-1 bg-orange-600/20 text-orange-400 rounded-lg text-xs font-medium">Data Structures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spring Boot -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                    <div class="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-green-500/20 hover:border-green-500/40 transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-leaf text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Spring Boot</h3>
+                                <p class="text-green-400 text-sm">Framework</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Desarrollo de APIs REST con inyección de dependencias, configuración automática y integración con bases de datos para aplicaciones escalables.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-lg text-xs font-medium">REST APIs</span>
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-lg text-xs font-medium">Dependency Injection</span>
+                            <span class="px-3 py-1 bg-green-600/20 text-green-400 rounded-lg text-xs font-medium">Auto Configuration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PostgreSQL -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                    <div class="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-database text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">PostgreSQL</h3>
+                                <p class="text-blue-400 text-sm">Database</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Diseño de esquemas relacionales, optimización de consultas y gestión de transacciones ACID para datos consistentes y confiables.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-lg text-xs font-medium">ACID</span>
+                            <span class="px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">Query Optimization</span>
+                            <span class="px-3 py-1 bg-blue-600/20 text-blue-400 rounded-lg text-xs font-medium">Schema Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Redis -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-red-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                    <div class="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-red-500/20 hover:border-red-500/40 transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-memory text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Redis</h3>
+                                <p class="text-red-400 text-sm">Cache</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Caching para mejorar performance. Actualmente aprendiendo Redis para almacenamiento de sesiones y comunicación pub/sub entre componentes.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded-lg text-xs font-medium">Caching</span>
+                            <span class="px-3 py-1 bg-pink-500/20 text-pink-300 rounded-lg text-xs font-medium">Sessions</span>
+                            <span class="px-3 py-1 bg-red-600/20 text-red-400 rounded-lg text-xs font-medium">Pub/Sub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Docker -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                    <div class="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-cyan-500/20 hover:border-cyan-500/40 transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fab fa-docker text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Docker</h3>
+                                <p class="text-cyan-400 text-sm">Containerization</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Contenedorización de aplicaciones para entornos consistentes. Actualmente consolidando conocimientos en Docker para deployments y aislamiento de dependencias.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-lg text-xs font-medium">Containers</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-lg text-xs font-medium">Environment Isolation</span>
+                            <span class="px-3 py-1 bg-cyan-600/20 text-cyan-400 rounded-lg text-xs font-medium">Deployment</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AWS -->
+                <div class="group relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                    <div class="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-yellow-500/20 hover:border-yellow-500/40 transition-all duration-300">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fab fa-aws text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">AWS</h3>
+                                <p class="text-yellow-400 text-sm">Cloud</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Despliegues básicos en la nube. En proceso de aprendizaje de AWS con EC2 para servidores, RDS para bases de datos y S3 para almacenamiento.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-lg text-xs font-medium">EC2</span>
+                            <span class="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-lg text-xs font-medium">RDS</span>
+                            <span class="px-3 py-1 bg-yellow-600/20 text-yellow-400 rounded-lg text-xs font-medium">S3</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Integration Flow -->
+            <div class="mt-20 text-center">
+                <div class="inline-flex items-center space-x-4 px-8 py-4 bg-gradient-to-r from-purple-500/10 to-blue-500/10 backdrop-blur-sm rounded-full border border-purple-500/20">
+                    <div class="flex items-center space-x-2">
+                        <i class="fab fa-java text-orange-400"></i>
+                        <span class="text-gray-400">→</span>
+                        <i class="fas fa-leaf text-green-400"></i>
+                        <span class="text-gray-400">→</span>
+                        <i class="fas fa-database text-blue-400"></i>
+                        <span class="text-gray-400">↔</span>
+                        <i class="fas fa-memory text-red-400"></i>
+                        <span class="text-gray-400">→</span>
+                        <i class="fab fa-docker text-cyan-400"></i>
+                        <span class="text-gray-400">→</span>
+                        <i class="fab fa-aws text-yellow-400"></i>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm mt-4">Flujo completo de desarrollo backend</p>
+            </div>
+        </div>
+    </section>
+
+                <!-- Projects Section -->
+    <section id="projects" class="py-20 text-white relative overflow-hidden">
+        <div class="relative z-10 container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-purple-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">Proyectos Backend</span>
+            </h2>
+            
+            <div class="flex justify-center">
+                <div class="w-full max-w-2xl">
+                    <!-- Project 1 -->
+                    <div class="group bg-gray-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-700 hover:border-purple-500/50 transition-all duration-300 hover:transform hover:scale-105">
+                        <div class="relative overflow-hidden h-48">
+                            <img src="images/projects/main_menu.png" alt="E-Commerce API" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent"></div>
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Production</span>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold mb-4 text-white">Halo of War – Multiplayer LAN (UDP)</h3>
+                            <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+                                Videojuego multijugador LAN con comunicación UDP broadcast. Implementa sincronización de estado entre clientes y descubrimiento automático de partidas.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-3 py-2 bg-orange-500/20 text-orange-300 rounded text-xs font-medium border border-orange-500/30">Java</span>
+                                <span class="px-3 py-2 bg-blue-500/20 text-blue-300 rounded text-xs font-medium border border-blue-500/30">LibGDX</span>
+                                <span class="px-3 py-2 bg-purple-500/20 text-purple-300 rounded text-xs font-medium border border-purple-500/30">UDP</span>
+                                <span class="px-3 py-2 bg-green-500/20 text-green-300 rounded text-xs font-medium border border-green-500/30">Network Programming</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/matiasozores/halo-of-war-libgdx" target="_blank" class="text-purple-400 hover:text-purple-300 transition-colors">
+                                    <i class="fab fa-github text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Studies Section -->
+    <section id="academic-studies" class="py-20 text-white relative overflow-hidden">
+        <div class="relative z-10 container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 bg-clip-text text-transparent">Estudios Académicos</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl border border-gray-700 overflow-hidden">
+                    <div class="md:flex">
+                        <!-- Certificate Image -->
+                        <div class="md:w-1/2 p-8 flex items-center justify-center bg-gradient-to-br from-green-500/10 to-emerald-500/10">
+                            <div class="relative">
+                                <img src="images/titulado.jpg" alt="Matías egresado con título de Técnico en Computación" class="w-full h-full object-cover rounded-lg shadow-lg">
+                                <!-- Decorative corners -->
+                                <div class="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-green-500"></div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-green-500"></div>
+                                <div class="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-green-500"></div>
+                                <div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-green-500"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Academic Information -->
+                        <div class="md:w-1/2 p-8">
+                            <div class="mb-6">
+                                <h3 class="text-2xl font-bold mb-3">Técnico en Computación</h3>
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-award text-green-400 mr-3 text-xl"></i>
+                                    <span class="text-green-400 font-semibold">Título Oficial</span>
+                                </div>
+                                <div class="w-20 h-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full"></div>
+                            </div>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-400 mr-3 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-white font-medium mb-1">Formación técnica completa</p>
+                                        <p class="text-gray-400 text-sm">Hardware, software y redes informáticas</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-check-circle text-emerald-400 mr-3 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-white font-medium mb-1">Competencias técnicas</p>
+                                        <p class="text-gray-400 text-sm">Mantenimiento de sistemas y configuración de redes</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <i class="fas fa-check-circle text-teal-400 mr-3 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p class="text-white font-medium mb-1">Certificación técnica</p>
+                                        <p class="text-gray-400 text-sm">Competencias certificadas en computación</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-500/20">
+                                <div class="flex items-center">
+                                    <i class="fas fa-certificate text-green-400 mr-3 text-xl"></i>
+                                    <div>
+                                        <p class="text-green-400 font-semibold">Técnico en Computación</p>
+                                        <p class="text-gray-300 text-sm">Formación técnica certificada</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                <span class="bg-gradient-to-r from-purple-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">Hablemos hoy</span>
+            </h2>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-4 text-white">Proyectos Backend</h3>
+                            <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                                Desarrollo de APIs REST y aplicaciones backend para proyectos freelance.
+                            </p>
+                        </div>
+
+                        <!-- Contact Cards -->
+                        <div class="space-y-4">
+                            <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-purple-500/50 transition-all duration-300 group">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-envelope text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-purple-400 font-semibold mb-1">Email</p>
+                                        <p class="text-gray-300">matias.alejandro.ozores@gmail.com</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700 hover:border-indigo-500/50 transition-all duration-300 group">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-indigo-400 font-semibold mb-1">Ubicación</p>
+                                        <p class="text-gray-300">Ciudad Autónoma de Buenos Aires, Argentina</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="h-full">
+                        <form id="contact-form" class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 h-full">
+                            <h4 class="text-2xl font-bold mb-6 text-white">Enviar Mensaje</h4>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-gray-300 font-semibold mb-2">Nombre</label>
+                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg focus:outline-none focus:border-purple-500 text-white placeholder-gray-500 transition-colors" placeholder="Ingresa tu nombre">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-gray-300 font-semibold mb-2">Correo</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg focus:outline-none focus:border-purple-500 text-white placeholder-gray-500 transition-colors" placeholder="Ingresa tu correo electrónico">
+                                </div>
+                                
+                                <div>
+                                    <label for="project-type" class="block text-gray-300 font-semibold mb-2">Tipo de Proyecto</label>
+                                    <select id="project-type" name="project-type" class="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg focus:outline-none focus:border-purple-500 text-white transition-colors">
+                                        <option value="">Selecciona tipo de proyecto</option>
+                                        <option value="api">Desarrollo de API</option>
+                                        <option value="backend">Desarrollo Backend</option>
+                                        <option value="database">Diseño de Base de Datos</option>
+                                        <option value="cloud">Despliegue en la Nube</option>
+                                        <option value="other">Otro</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="message" class="block text-gray-300 font-semibold mb-2">Mensaje</label>
+                                    <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-gray-900/50 border border-gray-600 rounded-lg focus:outline-none focus:border-purple-500 text-white placeholder-gray-500 transition-colors resize-none" placeholder="Háblame de tu proyecto..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105">
+                                    <i class="fas fa-paper-plane mr-2"></i>Enviar Mensaje
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">Matías Alejandro Ozores</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Backend Developer especializado en Java y Spring Boot
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        APIs REST y bases de datos PostgreSQL.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Enlaces Rápidos</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-gray-400 hover:text-purple-400 transition-colors">Inicio</a>
+                        <a href="#about" class="block text-gray-400 hover:text-purple-400 transition-colors">Sobre Mí</a>
+                        <a href="#projects" class="block text-gray-400 hover:text-purple-400 transition-colors">Proyectos</a>
+                        <a href="#technical-skills" class="block text-gray-400 hover:text-purple-400 transition-colors">Habilidades</a>
+                        <a href="#contact" class="block text-gray-400 hover:text-purple-400 transition-colors">Contacto</a>
+                    </div>
+                </div>
+
+                <!-- Connect -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Redes sociales</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="https://www.linkedin.com/in/matiasozores/" target="_blank" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center border border-gray-700 hover:border-purple-500 hover:bg-purple-500/10 transition-all duration-300 group">
+                            <i class="fab fa-linkedin text-gray-400 group-hover:text-purple-400"></i>
+                        </a>
+                        <a href="https://github.com/MatiasOzores" target="_blank" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center border border-gray-700 hover:border-blue-500 hover:bg-blue-500/10 transition-all duration-300 group">
+                            <i class="fab fa-github text-gray-400 group-hover:text-blue-400"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        matias.alejandro.ozores@gmail.com
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-500 text-sm mb-4 md:mb-0">
+                        &copy; 2026 Matías Alejandro Ozores. Todos los derechos reservados.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS - You need to configure this
+        (function() {
+            emailjs.init("0dmPRbLcOp9FaJyqS"); // Replace with your EmailJS public key
+        })();
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log('Form submitted'); // Debug log
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const projectType = formData.get('project-type');
+            const message = formData.get('message');
+            
+            console.log('Form data:', { name, email, projectType, message }); // Debug log
+            
+            // Validate required fields
+            if (!name || !email || !projectType || !message) {
+                console.log('Missing required fields');
+                alert('Por favor completa todos los campos requeridos.');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Enviando...';
+            submitBtn.disabled = true;
+            
+            // Professional email sending with EmailJS
+            const templateParams = {
+                from_name: name,
+                from_email: email,
+                project_type: projectType,
+                message: message,
+                to_email: 'matias.alejandro.ozores@gmail.com'
+            };
+            
+            // Try EmailJS first
+            emailjs.send('service_fd99fks', 'template_h1vhrkm', templateParams)
+                .then(function(response) {
+                    console.log('Email sent successfully:', response); // Debug log
+                    alert(`Gracias ${name}, tu mensaje ha sido enviado correctamente. Te responderé a la brevedad.`);
+                    document.getElementById('contact-form').reset();
+                })
+                .catch(function(error) {
+                    console.log('EmailJS failed:', error); // Debug log
+                    
+                    // Professional fallback: create mailto link
+                    const subject = encodeURIComponent(`Contacto Portfolio: ${name} - ${projectType}`);
+                    const body = encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\nProyecto: ${projectType}\n\n${message}`);
+                    const mailtoUrl = `mailto:matias.alejandro.ozores@gmail.com?subject=${subject}&body=${body}`;
+                    
+                    console.log('Fallback to mailto:', mailtoUrl); // Debug log
+                    window.location.href = mailtoUrl;
+                })
+                .finally(function() {
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Matrix rain effect
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+    
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+    const matrixArray = matrix.split("");
+    
+    const fontSize = 10;
+    const columns = canvas.width / fontSize;
+    
+    const drops = [];
+    for(let x = 0; x < columns; x++) {
+        drops[x] = 1;
+    }
+    
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = '#0F0';
+        ctx.font = fontSize + 'px monospace';
+        
+        for(let i = 0; i < drops.length; i++) {
+            const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            
+            if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+    
+    setInterval(drawMatrix, 35);
+
+    // Dynamic role typing effect
+    const roles = ['Backend Developer', 'Java Developer', 'System Designer', 'API Developer', 'Database Designer'];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const dynamicRole = document.getElementById('dynamic-role');
+    
+    function typeRole() {
+        const currentRole = roles[roleIndex];
+        
+        if (isDeleting) {
+            dynamicRole.textContent = currentRole.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            dynamicRole.textContent = currentRole.substring(0, charIndex + 1);
+            charIndex++;
+        }
+        
+        if (!isDeleting && charIndex === currentRole.length) {
+            isDeleting = true;
+            setTimeout(typeRole, 2000);
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            setTimeout(typeRole, 500);
+        } else {
+            setTimeout(typeRole, isDeleting ? 50 : 100);
+        }
+    }
+    
+    typeRole();
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    
+    const animateCounters = () => {
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = target / speed;
+            
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(() => animateCounters(), 10);
+            } else {
+                if (target === 1000000) {
+                    counter.innerText = '1M+';
+                } else {
+                    counter.innerText = target;
+                }
+            }
+        });
+    };
+    
+    // Trigger counter animation when in viewport
+    const observerOptions = {
+        threshold: 0.5
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+
+    // Code particles
+    const codeParticles = document.getElementById('code-particles');
+    const codeSnippets = ['{ }', '< />', '( )', '[ ]', '=>', '===', '&&', '||', '++', '--'];
+    
+    function createParticle() {
+        const particle = document.createElement('span');
+        particle.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        particle.className = 'absolute text-green-500/20 text-xs font-mono animate-pulse';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        
+        codeParticles.appendChild(particle);
+        
+        setTimeout(() => {
+            particle.remove();
+        }, 5000);
+    }
+    
+    setInterval(createParticle, 500);
+
+    // Button interactions
+    document.getElementById('explore-btn').addEventListener('click', () => {
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    document.getElementById('connect-btn').addEventListener('click', () => {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Resize canvas on window resize
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    // Dynamic Programming Elements on Scroll
+    const programmingSnippets = [
+        'function()', 'const x =', 'if(true)', 'return x', 'async/await', 'try/catch',
+        'map/filter', 'reduce()', 'forEach()', 'class {}', 'import {}', 'export {}',
+        'useState()', 'useEffect()', 'Promise()', '.then()', 'await fetch', 'JSON.parse',
+        'Array.from', 'Object.keys', 'String.prototype', 'Number.parseInt', 'Math.random',
+        'console.log', 'localStorage', 'sessionStorage', 'setTimeout', 'setInterval',
+        'addEventListener', 'querySelector', 'createElement', 'appendChild', 'classList',
+        'API.fetch', 'res.json()', 'data.map', 'filter()', 'sort()', 'reverse()'
+    ];
+
+    const scrollCodeContainer = document.createElement('div');
+    scrollCodeContainer.className = 'fixed inset-0 pointer-events-none z-0';
+    // Position container to start after hero section and extend to bottom
+    scrollCodeContainer.style.top = '100vh';
+    scrollCodeContainer.style.bottom = '0';
+    scrollCodeContainer.style.height = 'auto';
+    document.body.appendChild(scrollCodeContainer);
+
+    let scrollElements = [];
+    let lastScrollY = 0;
+
+    function createScrollCodeElement() {
+        const element = document.createElement('div');
+        element.textContent = programmingSnippets[Math.floor(Math.random() * programmingSnippets.length)];
+        element.className = 'absolute text-green-400/30 font-mono text-sm transition-all duration-1000 ease-out';
+        
+        // Random position
+        element.style.left = Math.random() * 100 + '%';
+        element.style.top = Math.random() * 100 + '%';
+        
+        // Random animation properties
+        element.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        element.style.animationDelay = Math.random() * 2 + 's';
+        
+        scrollCodeContainer.appendChild(element);
+        
+        return {
+            element,
+            velocity: (Math.random() - 0.5) * 0.5,
+            opacity: Math.random() * 0.25 + 0.15,
+            life: 100
+        };
+    }
+
+    // Initialize scroll elements
+    for (let i = 0; i < 15; i++) {
+        scrollElements.push(createScrollCodeElement());
+    }
+
+    function updateScrollElements() {
+        const scrollDelta = window.scrollY - lastScrollY;
+        const scrollDirection = scrollDelta > 0 ? 1 : -1;
+        
+        scrollElements.forEach((item, index) => {
+            if (!item.element || !item.element.parentNode) return;
+            
+            // Update position based on scroll
+            const currentTop = parseFloat(item.element.style.top);
+            const newTop = currentTop + (item.velocity * scrollDirection * Math.abs(scrollDelta) * 0.1);
+            
+            // Wrap around screen
+            if (newTop > 100) {
+                item.element.style.top = '-5%';
+            } else if (newTop < -5) {
+                item.element.style.top = '105%';
+            } else {
+                item.element.style.top = newTop + '%';
+            }
+            
+            // Update opacity based on scroll speed
+            const speed = Math.abs(scrollDelta);
+            const newOpacity = Math.min(0.4, item.opacity + speed * 0.002);
+            item.element.style.opacity = newOpacity;
+            
+            // Add subtle horizontal movement
+            const currentLeft = parseFloat(item.element.style.left);
+            const horizontalDrift = Math.sin(Date.now() * 0.001 + index) * 0.1;
+            item.element.style.left = (currentLeft + horizontalDrift) + '%';
+            
+            // Decrease life and regenerate if needed
+            item.life--;
+            if (item.life <= 0) {
+                item.element.remove();
+                scrollElements[index] = createScrollCodeElement();
+            }
+        });
+        
+        lastScrollY = window.scrollY;
+    }
+
+    // Throttled scroll handler
+    let scrollTimeout;
+    function handleScroll() {
+        if (scrollTimeout) {
+            cancelAnimationFrame(scrollTimeout);
+        }
+        scrollTimeout = requestAnimationFrame(updateScrollElements);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Periodic update for ambient movement
+    setInterval(() => {
+        if (Math.abs(window.scrollY - lastScrollY) < 5) {
+            // Subtle movement when not scrolling
+            scrollElements.forEach((item, index) => {
+                if (!item.element || !item.element.parentNode) return;
+                const currentTop = parseFloat(item.element.style.top);
+                const drift = Math.sin(Date.now() * 0.0005 + index) * 0.05;
+                item.element.style.top = (currentTop + drift) + '%';
+            });
+        }
+    }, 100);
+</script>
+</body>
+</html>
